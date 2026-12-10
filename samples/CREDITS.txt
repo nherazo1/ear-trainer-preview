@@ -1,0 +1,13 @@
+Instrument samples used by Ear Trainer
+
+Source: tonejs-instruments by Nicholaus P. Brosowsky
+        https://github.com/nbrosowsky/tonejs-instruments (commit 622c2f1c32c8cfce4158ddc3eb26e518ddef37e5)
+License: Creative Commons Attribution 3.0 (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Original recordings (per the source's sample-source-info.txt):
+  piano           - VSCO 2 Community Edition (Versilian Studios)
+  acoustic guitar - University of Iowa Electronic Music Studios
+  electric bass   - Karoryfer Samples
+
+Changes made for this app: a subset of notes (one every three semitones) was selected, converted to mono,
+trimmed to the attack, level-matched, shortened with a fade-out and re-encoded as 128 kbps MP3.
+Regenerate with scripts/prepare-samples.py.
