@@ -6,11 +6,11 @@
  *   chooses when to switch (the page then reloads), so a session is never swapped mid-answer.
  * - Activating a version deletes the caches of other versions (this is also how a rollback takes effect).
  */
-const VERSION = '0.6.0-22b5aaf91d65';
+const VERSION = '0.6.1-bd56304c7b73';
 const FILES = [
- "assets/debug-CJ_A3aMc.js",
+ "assets/debug-D7deqLPc.js",
  "assets/index-B2kdXbow.css",
- "assets/index-CaPn-jsM.js",
+ "assets/index-DZ_D4fEX.js",
  "guide.html",
  "icons/apple-touch-icon.png",
  "icons/icon-192.png",
