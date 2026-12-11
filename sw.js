@@ -6,11 +6,11 @@
  *   chooses when to switch (the page then reloads), so a session is never swapped mid-answer.
  * - Activating a version deletes the caches of other versions (this is also how a rollback takes effect).
  */
-const VERSION = '0.6.0-28ac0c0a02fb';
+const VERSION = '0.6.0-87a98b945f37';
 const FILES = [
- "assets/debug-8W5QnDZI.js",
- "assets/index-CHPKZqwO.css",
- "assets/index-CIZ-HYj2.js",
+ "assets/debug-CJ_A3aMc.js",
+ "assets/index-B2kdXbow.css",
+ "assets/index-CaPn-jsM.js",
  "guide.html",
  "icons/apple-touch-icon.png",
  "icons/icon-192.png",
@@ -92,12 +92,15 @@ self.addEventListener('fetch', event => {
   if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
   if (req.mode === 'navigate') {
     // Any page of the app (with ?debug or a #route) is this build's index.html.
-    event.respondWith(caches.open(CACHE).then(c => c.match(INDEX)).then(hit => hit || fetch(req)));
+    event.respondWith(caches.open(CACHE).then(c => c.match(INDEX, { ignoreVary: true })).then(hit => hit || fetch(req)));
     return;
   }
   event.respondWith(
     caches.open(CACHE)
-      .then(c => c.match(req, { ignoreSearch: true }))
+      // ignoreVary: module scripts and styles are requested with an Origin header, and a host that answers
+      // "Vary: Origin" (Vite's preview server does) would otherwise never match the stored copy. Each cache holds
+      // exactly one build, so the stored copy is always the right one (Phase 6).
+      .then(c => c.match(req, { ignoreSearch: true, ignoreVary: true }))
       .then(hit => hit || fetch(req)),
   );
 });
