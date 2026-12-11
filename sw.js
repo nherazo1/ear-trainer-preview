@@ -6,7 +6,7 @@
  *   chooses when to switch (the page then reloads), so a session is never swapped mid-answer.
  * - Activating a version deletes the caches of other versions (this is also how a rollback takes effect).
  */
-const VERSION = '0.6.0-87a98b945f37';
+const VERSION = '0.6.0-22b5aaf91d65';
 const FILES = [
  "assets/debug-CJ_A3aMc.js",
  "assets/index-B2kdXbow.css",
@@ -64,6 +64,8 @@ const FILES = [
 const CACHE = `ear-trainer-${VERSION}`;
 const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL('index.html', SCOPE).href;
+/** The app's own entry URLs: the folder itself or its index.html. Routes live in the #hash, so no other path is the app. */
+const isAppEntry = url => url.pathname === SCOPE.pathname || url.pathname === new URL(INDEX).pathname;
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -90,11 +92,13 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
-  if (req.mode === 'navigate') {
-    // Any page of the app (with ?debug or a #route) is this build's index.html.
+  if (req.mode === 'navigate' && isAppEntry(url)) {
+    // The app itself (the folder or index.html, with ?debug or a #route) is this build's index.html.
     event.respondWith(caches.open(CACHE).then(c => c.match(INDEX, { ignoreVary: true })).then(hit => hit || fetch(req)));
     return;
   }
+  // Everything else, including pages opened from the app (guide.html, licenses.txt), is the packaged file at that
+  // URL; a path the build does not have goes to the server (Phase 6 review F1).
   event.respondWith(
     caches.open(CACHE)
       // ignoreVary: module scripts and styles are requested with an Origin header, and a host that answers
